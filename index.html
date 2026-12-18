@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #170b38, #4b176b, #a52c72);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.cake {
+    font-size: 90px;
+    animation: bounce 1.5s infinite;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 52px);
+    color: #ffdb70;
+    margin: 15px 0;
+    text-shadow: 0 0 20px #ff8cdb;
+}
+
+.name {
+    font-size: clamp(25px, 6vw, 38px);
+    color: #ff8fd8;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff65ad, #ffca70);
+    color: #371044;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff8fd8;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.12);
+    animation: fadeIn 1s ease;
+}
+
+#message h2 {
+    color: #ffdb70;
+    margin-bottom: 10px;
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 14px;
+    z-index: 1;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    font-size: 13px;
+    margin-top: 30px;
+    opacity: 0.7;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .cake {
+        font-size: 75px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <!-- Change the name here -->
+    <div class="name" id="birthdayName">
+        Madam Garu ❤️
+    </div>
+
+    <p>
+        🎉 Today is your special day! 🎉
+        <br>
+        May your life be filled with happiness,
+        love, laughter and endless blessings.
+    </p>
+
+    <p>
+        May all your dreams come true.
+        Keep smiling and shining forever! ✨
+    </p>
+
+    <button onclick="showMessage()">
+        🎁 Open Your Surprise
+    </button>
+
+    <div id="message">
+        <h2>💖 A Special Wish 💖</h2>
+        <p>
+            You deserve all the happiness in this world.
+            May this new chapter of your life bring
+            beautiful memories, amazing opportunities
+            and countless reasons to smile.
+        </p>
+        <h2>To Miss Hemalatha 🥳</h2>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you
+    </div>
+
+</div>
+
+<script>
+
+// Confetti animation
+function createConfetti() {
+    const colors = [
+        '#ff4d6d',
+        '#ffd166',
+        '#06d6a0',
+        '#4cc9f0',
+        '#c77dff',
+        '#ffffff'
+    ];
+
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    confetti.style.animationDuration =
+        (Math.random() * 3 + 2) + 's';
+
+    confetti.style.width = (Math.random() * 8 + 5) + 'px';
+    confetti.style.height = (Math.random() * 10 + 7) + 'px';
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+        confetti.remove();
+    }, 5000);
+}
+
+// Continuous confetti
+setInterval(createConfetti, 100);
+
+// Surprise button
+function showMessage() {
+    const message = document.getElementById('message');
+
+    message.style.display = 'block';
+
+    // Extra celebration!
+    for (let i = 0; i < 100; i++) {
+        setTimeout(createConfetti, i * 15);
+    }
+}
+
+// PERSONALIZE YOUR WEBSITE
+// Change the name below:
+document.getElementById('birthdayName').innerText =
+    'Madam Garu ❤️';
+
+</script>
+
+</body>
+</html>
